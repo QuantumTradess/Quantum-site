@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Trading Performance Results — QuantumTrades Pakistan | Verified Monthly Stats</title>
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Quantum Trades monthly performance results. Real verified trades, win rates, and RR ratios from our Discord server. 82.5% average win rate across 447+ trades.">
+  <meta name="description" content="Quantum Trades monthly performance results. Real verified trades, win rates, and RR ratios from our Discord server. 81.3% average win rate across 521+ trades.">
   <meta name="keywords" content="forex trading results Pakistan, trading performance, verified trading results, forex win rate, quantum trades performance, trading signals results Pakistan">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="QuantumTrades — Monthly Performance Results">
-  <meta property="og:description" content="Real verified trading results. 447+ trades, 82.5% win rate, +3,040 net RR. No cherry-picking.">
+  <meta property="og:description" content="Real verified trading results. 521+ trades, 81.3% win rate, +3,378 net RR. No cherry-picking.">
   <meta property="og:url" content="https://quantumtrades-official.netlify.app/performance.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://quantumtrades-official.netlify.app/og-image.png">
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QuantumTrades — Monthly Performance Results">
-  <meta name="twitter:description" content="Real verified trading results. 447+ trades, 82.5% win rate, +3,040 net RR.">
+  <meta name="twitter:description" content="Real verified trading results. 521+ trades, 81.3% win rate, +3,378 net RR.">
   <meta name="twitter:image" content="https://quantumtrades-official.netlify.app/og-image.png">
   <link rel="canonical" href="https://quantumtrades-official.netlify.app/performance.html">
   <script type="application/ld+json">
@@ -212,11 +212,12 @@
     /* WIN RATE CHART */
     .chart-section{margin-bottom:64px;}
     .chart-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;}
-    .bars-chart{display:flex;align-items:flex-end;gap:12px;height:200px;margin-top:24px;}
-    .bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;}
+    .bars-chart{display:flex;align-items:flex-end;gap:12px;height:230px;margin-top:8px;}
+    .bar-group{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%;}
     .bar-fill{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(to top,var(--green2),var(--green));min-height:4px;transition:height 1.5s cubic-bezier(.4,0,.2,1);position:relative;}
     .bar-fill::after{content:attr(data-val);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--green);white-space:nowrap;}
-    .bar-month{font-size:11px;color:var(--muted);text-align:center;letter-spacing:.05em;}
+    .bar-month{font-size:11px;color:var(--muted);text-align:center;letter-spacing:.05em;height:28px;line-height:14px;flex:none;}
+    .chart-note{font-size:12px;color:var(--muted);text-align:center;margin-top:16px;}
 
     /* REVEAL */
     .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
@@ -406,6 +407,38 @@
       .month-rr { font-size: 24px; }
     }
 
+
+    /* chart + stats polish */
+    @media(max-width:900px){ .at-card.highlight:last-child{grid-column:span 2;} }
+    @media(max-width:768px){
+      .chart-wrap{padding:20px 10px 16px;}
+      .bars-chart{gap:4px;height:230px;}
+      .bar-fill{border-radius:4px 4px 0 0;}
+      .bar-fill::after{content:attr(data-s);font-size:9px;top:-16px;letter-spacing:-.02em;}
+      .bar-month{font-size:9px;letter-spacing:0;line-height:12px;height:26px;}
+    }
+    @media(max-width:380px){.tstat-val{font-size:16px;}.tstat-label{font-size:9px;letter-spacing:.06em;}}
+    @media(max-width:768px){nav .btn-solid{padding:8px 14px;font-size:11px;letter-spacing:.06em;}}
+/*QTNAV*/
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:9px 8px;background:none;border:none;z-index:1001;}
+    .hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s ease;}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(4,7,13,0.98);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,245,160,0.15);z-index:999;padding:16px 20px 24px;flex-direction:column;gap:4px;max-height:calc(100vh - 64px);overflow:auto;}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu a{display:block;padding:13px 16px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-radius:8px;border:1px solid transparent;}
+    .mobile-menu a:hover,.mobile-menu a.active{color:var(--green);background:rgba(0,245,160,0.06);border-color:rgba(0,245,160,0.15);}
+    .mobile-menu .mobile-discord{margin-top:12px;padding:14px 16px;background:var(--green);color:#04070d;font-weight:800;letter-spacing:.1em;text-align:center;}
+    .mobile-menu .mobile-discord:hover{color:#04070d;background:var(--green2);}
+    .hamburger:focus{outline:none;}.hamburger:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px;}
+    nav>div:last-child{flex:none;}
+    nav .brand,nav .tagline,.nav-links a,nav .btn-solid,.nav-login{white-space:nowrap;}
+    .nav-links{gap:clamp(14px,1.9vw,32px);}
+    @media(max-width:1400px){nav{padding:0 24px;}.nav-login{display:none !important;}}
+    @media(max-width:1180px){.tagline{display:none;}.nav-links a{font-size:11px;letter-spacing:.04em;}}
+    @media(max-width:1040px){nav{padding:0 20px;}nav .nav-links{display:none !important;}.hamburger{display:flex;}}
+    @media(max-width:768px){nav .btn-solid{display:none !important;}.mobile-menu{top:56px;max-height:calc(100vh - 56px);}}
   </style>
 </head>
 <body>
@@ -445,10 +478,12 @@
     <li><a href="index.html#join">Join Elite</a></li>
   </ul>
   <div style="display:flex;gap:12px;align-items:center;">
-    <a href="index.html#join" style="padding:8px 20px;border:1px solid rgba(0,245,160,0.4);color:var(--green);background:transparent;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;text-decoration:none;">Elite Login</a>
+    <a class="nav-login" href="index.html#join" style="padding:8px 20px;border:1px solid rgba(0,245,160,0.4);color:var(--green);background:transparent;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;text-decoration:none;">Elite Login</a>
     <a href="https://discord.gg/xjzRP9SSNy" target="_blank" class="btn-solid">Apply VIP</a>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">Dashboard</a><a href="index.html#mentorship">Mentorship</a><a href="index.html#tech">Tech Stack</a><a href="index.html#testimonials">Reviews</a><a href="performance.html" class="active">Performance</a><a href="journal.html">Journal</a><a href="calculator.html">Calculator</a><a href="index.html#join">Join Elite</a><a href="https://discord.gg/xjzRP9SSNy" target="_blank" rel="noopener" class="mobile-discord">Apply VIP &#8594;</a></div>
 
 <main>
 
@@ -461,23 +496,23 @@
   <!-- ALL TIME SUMMARY -->
   <div class="alltime-grid">
     <div class="at-card highlight reveal reveal-delay-1">
-      <div class="at-val">447</div>
+      <div class="at-val">521</div>
       <div class="at-label">Total Trades</div>
     </div>
     <div class="at-card highlight reveal reveal-delay-2">
-      <div class="at-val">357</div>
+      <div class="at-val">412</div>
       <div class="at-label">Take Profits</div>
     </div>
     <div class="at-card highlight reveal reveal-delay-3">
-      <div class="at-val">+3,040</div>
+      <div class="at-val">+3,378</div>
       <div class="at-label">Total Net RR</div>
     </div>
     <div class="at-card highlight reveal reveal-delay-4">
-      <div class="at-val">82.5%</div>
+      <div class="at-val">81.3%</div>
       <div class="at-label">Avg Win Rate</div>
     </div>
     <div class="at-card highlight reveal reveal-delay-5">
-      <div class="at-val white">10</div>
+      <div class="at-val white">12</div>
       <div class="at-label">Months Tracked</div>
     </div>
   </div>
@@ -489,6 +524,7 @@
       <div class="bars-chart" id="bars-chart">
         <!-- filled by JS -->
       </div>
+      <p class="chart-note">Bar height shows win rate out of 100%. Feb and Mar 2026 are not shown (not tracked).</p>
     </div>
   </div>
 
@@ -506,6 +542,44 @@
   <div class="months-grid" id="months-grid">
 
     <div class="month-card latest reveal reveal-delay-1" data-period="h2-2026">
+      <div class="month-header">
+        <div class="month-name">November 2026</div>
+        <div class="month-rr">+281 RR</div>
+      </div>
+      <div class="month-stats">
+        <div class="mrow"><span class="mrow-label">Total Trades</span><span class="mrow-val">29</span></div>
+        <div class="mrow"><span class="mrow-label">Take Profits</span><span class="mrow-val green">23</span></div>
+        <div class="mrow"><span class="mrow-label">Stop Losses</span><span class="mrow-val red">6</span></div>
+        <div class="mrow"><span class="mrow-label">Breakeven</span><span class="mrow-val">0</span></div>
+        <div class="mrow"><span class="mrow-label">Zone Pips</span><span class="mrow-val green">200</span></div>
+        <div class="mrow"><span class="mrow-label">Win Rate</span><span class="mrow-val green">79.3%</span></div>
+      </div>
+      <div class="month-winbar">
+        <div class="winbar-label"><span>Win Rate</span><span>79.3%</span></div>
+        <div class="winbar-bg"><div class="winbar-fill" style="--w:79.3"></div></div>
+      </div>
+    </div>
+
+    <div class="month-card reveal reveal-delay-2" data-period="h2-2026">
+      <div class="month-header">
+        <div class="month-name">October 2026</div>
+        <div class="month-rr">+57 RR</div>
+      </div>
+      <div class="month-stats">
+        <div class="mrow"><span class="mrow-label">Total Trades</span><span class="mrow-val">45</span></div>
+        <div class="mrow"><span class="mrow-label">Take Profits</span><span class="mrow-val green">32</span></div>
+        <div class="mrow"><span class="mrow-label">Stop Losses</span><span class="mrow-val red">13</span></div>
+        <div class="mrow"><span class="mrow-label">Breakeven</span><span class="mrow-val">0</span></div>
+        <div class="mrow"><span class="mrow-label">Zone Pips</span><span class="mrow-val green">4,450</span></div>
+        <div class="mrow"><span class="mrow-label">Win Rate</span><span class="mrow-val green">71.1%</span></div>
+      </div>
+      <div class="month-winbar">
+        <div class="winbar-label"><span>Win Rate</span><span>71.1%</span></div>
+        <div class="winbar-bg"><div class="winbar-fill" style="--w:71.1"></div></div>
+      </div>
+    </div>
+
+    <div class="month-card reveal reveal-delay-2" data-period="h2-2026">
       <div class="month-header">
         <div class="month-name">September 2026</div>
         <div class="month-rr">+40.5 RR</div>
@@ -802,13 +876,12 @@ document.querySelectorAll('.month-card').forEach(c=>barObs.observe(c));
 const months=[
   {label:'Oct 25',wr:76.7},{label:'Nov 25',wr:85.7},{label:'Dec 25',wr:88.4},
   {label:'Jan 26',wr:88.9},{label:'Apr 26',wr:67.0},{label:'May 26',wr:69.0},{label:'Jun 26',wr:77.2},
-  {label:'Jul 26',wr:91.4},{label:'Aug 26',wr:89.5},{label:'Sep 26',wr:90.9}
+  {label:'Jul 26',wr:91.4},{label:'Aug 26',wr:89.5},{label:'Sep 26',wr:90.9},{label:'Oct 26',wr:71.1},{label:'Nov 26',wr:79.3}
 ];
-const maxWR=Math.max(...months.map(m=>m.wr));
 const chartEl=document.getElementById('bars-chart');
 chartEl.innerHTML=months.map(m=>`
   <div class="bar-group">
-    <div class="bar-fill" data-val="${m.wr}%" style="height:0;max-height:180px" data-h="${(m.wr/maxWR*180).toFixed(0)}"></div>
+    <div class="bar-fill" data-val="${m.wr}%" style="height:0;max-height:180px" data-s="${m.wr.toFixed(1).replace(/\.0$/,'')}" data-h="${(m.wr/100*180).toFixed(0)}"></div>
     <div class="bar-month">${m.label}</div>
   </div>
 `).join('');
@@ -843,6 +916,15 @@ function showPeriod(period, btn) {
   });
 }
 
+</script>
+<script>/*QTNAV*/
+(function(){var b=document.getElementById('hamburger'),m=document.getElementById('mobileMenu');if(!b||!m)return;
+function set(o){m.classList.toggle('open',o);b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'));});
+document.addEventListener('click',function(e){if(!m.contains(e.target)&&!b.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>1040)set(false);});
+})();
 </script>
 </body>
 </html>

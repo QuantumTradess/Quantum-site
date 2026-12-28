@@ -360,6 +360,26 @@
     .faq code{background:rgba(255,255,255,0.06);padding:1px 6px;border-radius:4px;color:var(--text);}
     @media(max-width:900px){.calc-grid{grid-template-columns:1fr;}.res{position:static;}}
     @media(max-width:520px){.cform{grid-template-columns:1fr;}.res-main{font-size:52px;}}
+/*QTNAV*/
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:9px 8px;background:none;border:none;z-index:1001;}
+    .hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s ease;}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(4,7,13,0.98);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,245,160,0.15);z-index:999;padding:16px 20px 24px;flex-direction:column;gap:4px;max-height:calc(100vh - 64px);overflow:auto;}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu a{display:block;padding:13px 16px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-radius:8px;border:1px solid transparent;}
+    .mobile-menu a:hover,.mobile-menu a.active{color:var(--green);background:rgba(0,245,160,0.06);border-color:rgba(0,245,160,0.15);}
+    .mobile-menu .mobile-discord{margin-top:12px;padding:14px 16px;background:var(--green);color:#04070d;font-weight:800;letter-spacing:.1em;text-align:center;}
+    .mobile-menu .mobile-discord:hover{color:#04070d;background:var(--green2);}
+    .hamburger:focus{outline:none;}.hamburger:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px;}
+    nav>div:last-child{flex:none;}
+    nav .brand,nav .tagline,.nav-links a,nav .btn-solid,.nav-login{white-space:nowrap;}
+    .nav-links{gap:clamp(14px,1.9vw,32px);}
+    @media(max-width:1400px){nav{padding:0 24px;}.nav-login{display:none !important;}}
+    @media(max-width:1180px){.tagline{display:none;}.nav-links a{font-size:11px;letter-spacing:.04em;}}
+    @media(max-width:1040px){nav{padding:0 20px;}nav .nav-links{display:none !important;}.hamburger{display:flex;}}
+    @media(max-width:768px){nav .btn-solid{display:none !important;}.mobile-menu{top:56px;max-height:calc(100vh - 56px);}}
   </style>
 </head>
 <body>
@@ -394,10 +414,12 @@
     <li><a href="index.html#join">Join Elite</a></li>
   </ul>
   <div style="display:flex;gap:12px;align-items:center;">
-    <a href="index.html#join" style="padding:8px 20px;border:1px solid rgba(0,245,160,0.4);color:var(--green);background:transparent;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;text-decoration:none;">Elite Login</a>
+    <a class="nav-login" href="index.html#join" style="padding:8px 20px;border:1px solid rgba(0,245,160,0.4);color:var(--green);background:transparent;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;text-decoration:none;">Elite Login</a>
     <a href="https://discord.gg/xjzRP9SSNy" target="_blank" class="btn-solid">Apply VIP</a>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
+<div class="mobile-menu" id="mobileMenu"><a href="index.html">Dashboard</a><a href="index.html#mentorship">Mentorship</a><a href="index.html#tech">Tech Stack</a><a href="index.html#testimonials">Reviews</a><a href="performance.html">Performance</a><a href="journal.html">Journal</a><a href="calculator.html" class="active">Calculator</a><a href="index.html#join">Join Elite</a><a href="https://discord.gg/xjzRP9SSNy" target="_blank" rel="noopener" class="mobile-discord">Apply VIP &#8594;</a></div>
 <main id="main">
   <div class="eyebrow">Risk Management</div>
   <h1 class="page-title">Position Size <span>Calculator</span></h1>
@@ -568,6 +590,15 @@ function init(){
   calc();
 }
 init();
+})();
+</script>
+<script>/*QTNAV*/
+(function(){var b=document.getElementById('hamburger'),m=document.getElementById('mobileMenu');if(!b||!m)return;
+function set(o){m.classList.toggle('open',o);b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'));});
+document.addEventListener('click',function(e){if(!m.contains(e.target)&&!b.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>1040)set(false);});
 })();
 </script>
 </body>

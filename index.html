@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="Gl3BWaF4G9qtLqtNd2d8U27btl5xLw7MxKO8q7XpZ1Q" />
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Quantum Trades — Pakistan's premier forex & crypto trading Discord community. Get high-probability signals, expert mentorship, and proven strategies. 82.5% win rate, 750+ members.">
+  <meta name="description" content="Quantum Trades — Pakistan's premier forex & crypto trading Discord community. Get high-probability signals, expert mentorship, and proven strategies. 81.3% win rate, 750+ members.">
   <meta name="keywords" content="forex trading Pakistan, crypto signals Pakistan, trading Discord Pakistan, forex mentorship Pakistan, SMC trading, quantum trades, trading community Pakistan, forex signals, crypto trading, funded trader Pakistan">
   <meta name="author" content="Quantum Trades">
   <meta name="robots" content="index, follow">
 
   <!-- Open Graph (for social sharing) -->
   <meta property="og:title" content="QuantumTrades — Think Quantum, Trade Smart">
-  <meta property="og:description" content="Pakistan's premier forex & crypto trading community. 82.5% win rate, 750+ members, expert mentorship. Join our Discord server today.">
+  <meta property="og:description" content="Pakistan's premier forex & crypto trading community. 81.3% win rate, 750+ members, expert mentorship. Join our Discord server today.">
   <meta property="og:url" content="https://quantumtrades-official.netlify.app">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="QuantumTrades">
@@ -22,7 +22,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QuantumTrades — Think Quantum, Trade Smart">
-  <meta name="twitter:description" content="Pakistan's premier forex & crypto trading community. 82.5% win rate, 750+ members.">
+  <meta name="twitter:description" content="Pakistan's premier forex & crypto trading community. 81.3% win rate, 750+ members.">
   <meta name="twitter:image" content="https://quantumtrades-official.netlify.app/og-image.png">
 
   <!-- Canonical URL -->
@@ -1042,6 +1042,16 @@
       .section-title { font-size: 22px; }
     }
 
+    /*QTNAV*/
+    nav .brand,nav .tagline,.nav-links a,nav .btn-solid,nav .btn-outline{white-space:nowrap;}
+    nav>div:last-child,.nav-actions{flex:none;}
+    .nav-links{gap:clamp(14px,1.9vw,32px);}
+    .mobile-menu{top:64px;}
+    @media(max-width:1400px){nav{padding:0 24px;}nav .btn-outline{display:none !important;}}
+    @media(max-width:1180px){.tagline{display:none;}.nav-links a{font-size:11px;letter-spacing:.04em;}}
+    @media(max-width:1040px){nav{padding:0 20px;}nav .nav-links{display:none !important;}.hamburger{display:flex !important;}}
+    @media(max-width:768px){.mobile-menu{top:56px;}}
+    .hamburger:focus{outline:none;}.hamburger:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px;}
   </style>
 </head>
 <body>
@@ -1074,9 +1084,9 @@
     <li><a href="#mentorship">Mentorship</a></li>
     <li><a href="#tech">Tech Stack</a></li>
     <li><a href="#testimonials">Reviews</a></li>
-    <li><a href="#calculator">Calculator</a></li>
     <li><a href="performance.html">Performance</a></li>
     <li><a href="journal.html">Journal</a></li>
+    <li><a href="calculator.html">Calculator</a></li>
     <li><a href="#join">Join Elite</a></li>
   </ul>
   <div class="nav-actions">
@@ -1094,9 +1104,9 @@
   <a href="#mentorship" onclick="closeMenu()">Mentorship</a>
   <a href="#tech" onclick="closeMenu()">Tech Stack</a>
   <a href="#testimonials" onclick="closeMenu()">Reviews</a>
-  <a href="#calculator" onclick="closeMenu()">Calculator</a>
   <a href="performance.html" onclick="closeMenu()">Performance</a>
-  <a href="journal.html" onclick="closeMenu()">Free Journal</a>
+  <a href="journal.html" onclick="closeMenu()">Journal</a>
+  <a href="calculator.html" onclick="closeMenu()">Calculator</a>
   <a href="#join" onclick="closeMenu()">Join Elite</a>
   <a href="https://discord.gg/xjzRP9SSNy" target="_blank" class="mobile-discord">Apply VIP &#8594;</a>
 </div>
@@ -1138,7 +1148,7 @@
           <div class="stat-label">Community Members</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" data-count="82.5" data-suffix="%" data-decimal="1">0</div>
+          <div class="stat-num" data-count="81.3" data-suffix="%" data-decimal="1">0</div>
           <div class="stat-label">Win Rate</div>
         </div>
       </div>
@@ -1172,10 +1182,7 @@
   </div>
 </div>
 
-
-
-
-
+<section id="resources">
   <div class="section-inner">
     <div class="text-center">
       <div class="eyebrow reveal">Resources &amp; Infrastructure</div>
@@ -1528,7 +1535,9 @@
     <a href="https://discord.gg/xjzRP9SSNy" target="_blank">Discord</a>
     <a href="#mentorship">Mentorship</a>
     <a href="#tech">Tech Stack</a>
+    <a href="performance.html">Performance</a>
     <a href="journal.html">Free Journal</a>
+    <a href="calculator.html">Calculator</a>
   </div>
 </footer>
 
@@ -1730,6 +1739,7 @@ function closeMenu() {
   document.getElementById('mobileMenu').classList.remove('open');
   document.getElementById('hamburger').classList.remove('open');
 }
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
 // Close menu on outside click
 document.addEventListener('click', function(e) {
   const menu = document.getElementById('mobileMenu');
